@@ -1,0 +1,26 @@
+{
+  "name": "gateway-service",
+  "version": "1.0.0",
+  "description": "Public-facing API gateway for project02 ecommerce demo — orchestrates orders-service and inventory-service",
+  "author": "Sanjay Naidu (github.com/Sanjay-Naidu/project02-aks-microservices-apps)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "jest --coverage"
+  },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "express": "^4.21.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nock": "^13.5.5",
+    "supertest": "^7.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": [
+      "src/**/*.js"
+    ]
+  }
+}

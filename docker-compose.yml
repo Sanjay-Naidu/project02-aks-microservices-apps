@@ -1,0 +1,59 @@
+# Local dev/test stack for project02 ecommerce microservices.
+# Author: Sanjay Naidu (github.com/Sanjay-Naidu/project02-aks-microservices-apps)
+# Not used in production — AKS deployment is handled by project02-aks-gitops-manifests.
+
+services:
+  orders-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ordersdb
+      POSTGRES_USER: orders
+      POSTGRES_PASSWORD: orders
+    ports:
+      - "5433:5432"
+
+  inventory-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: inventorydb
+      POSTGRES_USER: inventory
+      POSTGRES_PASSWORD: inventory
+    ports:
+      - "5434:5432"
+
+  orders-service:
+    build: ./orders-service
+    environment:
+      DB_HOST: orders-db
+      DB_PORT: 5432
+      DB_NAME: ordersdb
+      DB_USER: orders
+      DB_PASSWORD: orders
+    ports:
+      - "8081:8080"
+    depends_on:
+      - orders-db
+
+  inventory-service:
+    build: ./inventory-service
+    environment:
+      DB_HOST: inventory-db
+      DB_PORT: 5432
+      DB_NAME: inventorydb
+      DB_USER: inventory
+      DB_PASSWORD: inventory
+    ports:
+      - "8082:8080"
+    depends_on:
+      - inventory-db
+
+  gateway-service:
+    build: ./gateway-service
+    environment:
+      ORDERS_SERVICE_URL: http://orders-service:8080
+      INVENTORY_SERVICE_URL: http://inventory-service:8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      - orders-service
+      - inventory-service
