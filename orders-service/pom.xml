@@ -17,7 +17,7 @@
 
   <groupId>com.sanjaynaidu</groupId>
   <artifactId>orders-service</artifactId>
-  <version>1.0.0</version>
+  <version>1.0.1</version>
   <name>orders-service</name>
   <description>Order management microservice for project02 ecommerce demo</description>
 
